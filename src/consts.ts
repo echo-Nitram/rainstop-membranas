@@ -117,7 +117,7 @@ export const WORK_SAMPLES: { title: string; before: string; after: string }[] = 
 
 // Fotos reales para la sección de Instagram / galería de trabajos.
 export const GALLERY_IMAGES: { src: string; alt: string }[] = [
-  { src: "/images/gallery/gallery-hero.webp", alt: "Publicación de Instagram de RAINSTOP Impermeabilizaciones" },
+  { src: "/images/gallery/gallery-hero-480.webp", alt: "Publicación de Instagram de RAINSTOP Impermeabilizaciones" },
   { src: "/images/gallery/gallery-2.webp", alt: "Técnico de RAINSTOP en la terraza de un trabajo terminado" },
   { src: "/images/gallery/gallery-3.webp", alt: "Técnico de RAINSTOP aplicando membrana con soplete" },
   { src: "/images/gallery/gallery-4.webp", alt: "Técnico de RAINSTOP trabajando en un techo industrial de gran escala" },

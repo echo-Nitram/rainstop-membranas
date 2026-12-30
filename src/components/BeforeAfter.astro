@@ -1,6 +1,11 @@
 ---
 import WhatsAppButton from "./WhatsAppButton.astro";
 import { WA_MESSAGES, WORK_SAMPLES } from "../consts";
+
+// Cada foto tiene dos versiones livianas: -420 y -800 (recortadas a 3:4).
+const at = (src: string, w: number) => src.replace(".webp", `-${w}.webp`);
+const set = (src: string) => `${at(src, 420)} 420w, ${at(src, 800)} 800w`;
+const sizes = "(min-width: 640px) 420px, 300px";
 ---
 
 <section id="trabajos" class="bg-brand-cream-alt py-12 sm:py-20">
@@ -20,8 +25,8 @@ import { WA_MESSAGES, WORK_SAMPLES } from "../consts";
           style={`transition-delay: ${i * 90}ms`}
         >
           <div class="ba relative aspect-3/4 overflow-hidden bg-neutral-100 select-none">
-            <img src={job.before} alt={`${job.title} — antes`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" draggable="false" />
-            <img src={job.after} alt={`${job.title} — después`} class="ba-after absolute inset-0 h-full w-full object-cover" loading="lazy" draggable="false" />
+            <img src={at(job.before, 800)} srcset={set(job.before)} sizes={sizes} width="800" height="1067" alt={`${job.title} — antes`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" draggable="false" />
+            <img src={at(job.after, 800)} srcset={set(job.after)} sizes={sizes} width="800" height="1067" alt={`${job.title} — después`} class="ba-after absolute inset-0 h-full w-full object-cover" loading="lazy" draggable="false" />
             <span class="absolute top-2 left-2 rounded-full bg-black/70 text-white text-[10px] font-bold uppercase tracking-wide px-2.5 py-1">Antes</span>
             <span class="absolute top-2 right-2 rounded-full bg-brand-yellow text-brand-black text-[10px] font-bold uppercase tracking-wide px-2.5 py-1">Después</span>
             <div

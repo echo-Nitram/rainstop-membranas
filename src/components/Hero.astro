@@ -19,7 +19,11 @@ const {
 } = Astro.props;
 
 // Foto real de un trabajo de RAINSTOP (techo terminado con membrana aluminizada).
-const heroImg = "/images/trabajos/trabajo1-despues.webp";
+// Recortes ya hechos al encuadre que se ve (hero-mobile / hero-desktop), en dos
+// tamaños cada uno. Cada <picture> usa BLANK en el ancho donde está oculto, así
+// el navegador baja una sola foto y no las dos.
+const heroDir = "/images/trabajos";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const heroImgAlt = "Techo terminado con membrana aluminizada, trabajo real de RAINSTOP en Montevideo";
 ---
 
@@ -55,7 +59,20 @@ const heroImgAlt = "Techo terminado con membrana aluminizada, trabajo real de RA
         </div>
 
         <div class="hero-in lg:hidden mt-7 rounded-2xl overflow-hidden border border-white/10" style="animation-delay: 260ms">
-          <img src={heroImg} alt={heroImgAlt} class="w-full h-52 sm:h-64 object-cover object-[50%_72%]" loading="eager" />
+          <picture>
+            <source media="(min-width: 1024px)" srcset={BLANK} />
+            <img
+              src={`${heroDir}/hero-mobile-800.webp`}
+              srcset={`${heroDir}/hero-mobile-480.webp 480w, ${heroDir}/hero-mobile-800.webp 800w`}
+              sizes="calc(100vw - 40px)"
+              width="800"
+              height="632"
+              alt={heroImgAlt}
+              class="w-full h-52 sm:h-64 object-cover object-[50%_72%]"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
 
         <div class="hero-in mt-7 rounded-2xl bg-brand-yellow-bg/10 border border-brand-yellow/30 p-5 sm:p-6" style="animation-delay: 300ms">
@@ -67,12 +84,20 @@ const heroImgAlt = "Techo terminado con membrana aluminizada, trabajo real de RA
       </div>
 
       <div class="hero-in hidden lg:block mt-10 lg:mt-0" style="animation-delay: 220ms">
-        <img
-          src={heroImg}
-          alt={heroImgAlt}
-          class="w-full aspect-4/5 object-cover rounded-3xl border border-white/10 shadow-2xl"
-          loading="eager"
-        />
+        <picture>
+          <source media="(max-width: 1023.98px)" srcset={BLANK} />
+          <img
+            src={`${heroDir}/hero-desktop-900.webp`}
+            srcset={`${heroDir}/hero-desktop-560.webp 560w, ${heroDir}/hero-desktop-900.webp 900w`}
+            sizes="500px"
+            width="900"
+            height="1125"
+            alt={heroImgAlt}
+            class="w-full aspect-4/5 object-cover rounded-3xl border border-white/10 shadow-2xl"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
       </div>
     </div>
   </div>
